@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Гриша Кодит · Вайб-кодинг & AI-Клуб</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --grid: rgba(45, 65, 118, 0.28);
+      --card: #131c36;
+      --card-border: #25345e;
+      --lime: #cefc39;
+      --blue: #0d5bff;
+      --text: #ffffff;
+      --muted: #a9b8d9;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 16px 14px 92px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 3px solid var(--lime);
+      object-fit: cover;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--lime);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #13214a 0%, #0e1630 100%);
+      border: 2px solid var(--lime);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--lime);
+      color: #0b1020;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cta-btn {
+      width: 100%;
+      border: 2px solid #0b1020;
+      background: var(--lime);
+      color: #0b1020;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #8fb318;
+      transition: transform 0.1s;
+    }
+    .cta-btn:active { transform: translateY(2px); }
+    .cta-secondary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 0 #0738a3;
+      margin-top: 8px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 18px 0 10px;
+      color: var(--lime);
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(13, 91, 255, 0.22);
+      border: 1px solid rgba(13, 91, 255, 0.55);
+      color: #dbe7ff;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--lime);
+    }
+    .guide-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      background: var(--card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .guide-arrow { color: var(--lime); font-weight: 900; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 16, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--card-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 14px;
+      z-index: 99;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 19px; }
+    .nav-btn.active { color: var(--lime); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: #131c36;
+      border: 2px solid var(--lime);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .modal h2 { margin: 0 0 8px; font-size: 19px; font-weight: 900; }
+    .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .pro-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pro-locked { background: rgba(255, 92, 92, 0.2); color: #ff8e8e; border: 1px solid rgba(255, 92, 92, 0.45); }
+    .pro-active { background: rgba(206, 252, 57, 0.2); color: var(--lime); border: 1px solid var(--lime); }
+    .track-unlock {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--card-border);
+      font-size: 12.5px;
+      color: #d9f99d;
+      display: none;
+    }
+    body.pro-on .track-unlock { display: block; }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--lime);
+      color: #0b1020;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">✅ Заявка отправлена боту!</div>
+
+  <div class="header">
+    <img src="avatar.jpg" alt="Гриша Кодит" class="avatar" />
+    <div>
+      <div class="brand-title">ГРИША КОДИТ · STUDIO</div>
+      <div class="brand-sub">CLAUDE CODE #1 · CODEX #2 · GEMINI #3</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: КУРС -->
+  <section id="tab-course" class="tab-page active">
+    <div class="hero">
+      <div class="pill">🔥 Первый камерный поток · -30%</div>
+      <h1>ВАЙБ-КОДИНГ С НУЛЯ ДО ДЕПЛОЯ</h1>
+      <p>За 5 недель соберёшь и запустишь 3 реальных проекта руками ИИ-агентов (<b>Claude Code + Codex</b>) — даже если никогда не писал код. Плюс исходник нашего AI-бота в подарок.</p>
+      <button class="cta-btn" onclick="sendAction('wait_course', 'Предзапись на курс (-30%)')">🎓 Занять место в предзаписи (-30%)</button>
+    </div>
+
+    <div class="section-title">Зачем это нужно в 2026</div>
+    <div class="card">
+      <h3>⚡ Скорость ×10 без команды программистов</h3>
+      <p>То, на что раньше уходили месяцы и $5 000, сегодня один человек собирает за выходные. Главное — знать архитектуру, а не зубрить синтаксис.</p>
+    </div>
+
+    <div class="section-title">Программа (5 недель + Секреты PRO)</div>
+    <div class="card">
+      <h3>Неделя 1 · Быстрый старт и первый проект за 48ч</h3>
+      <p>Установка Claude Code + Codex, терминал без страха, Plan Mode. Результат: живой сайт или мини-сервис в сети.</p>
+    </div>
+    <div class="card">
+      <h3>Неделя 2 · Архитектура, CLAUDE.md и экономия токенов</h3>
+      <p>Секрет 40-строчного API-контракта (вместо 500 строк воды), Headroom MCP, `/clear` vs `/compact` — экономим до 70% лимита.</p>
+    </div>
+    <div class="card">
+      <h3>Недели 3–4 · Суперсилы: MCP, Хуки, Worktrees и Трио</h3>
+      <p>3-строчные `PostToolUse` хуки (ИИ сам ловит свои баги), параллельный запуск Claude Code + Codex через `--worktree`, базы данных и боты.</p>
+    </div>
+    <div class="card">
+      <h3>Неделя 5 · Тесты, безопасность, оплаты и Demo Day</h3>
+      <p>Защита API-ключей, подключение Tribute / Prodamus, деплой в продакшн и защита своего проекта на эфире.</p>
+    </div>
+
+    <div class="section-title">Тарифы потока</div>
+    <div class="card">
+      <div class="price-row"><h3>1. Самостоятельный</h3><span class="price">14 900 ₽</span></div>
+      <p>Все уроки по 10–15 мин, шаблоны CLAUDE.md, общий чат и AI-помощник 24/7.</p>
+    </div>
+    <div class="card" style="border-color: var(--lime);">
+      <div class="price-row"><h3>2. Когорта с практикой 🔥</h3><span class="price">29 900 ₽</span></div>
+      <p>Всё из тарифа 1 + 5 живых разборов, мини-группы (доходимость 85%+), Demo Day и <b>исходник нашего Telegram-бота в подарок</b>.</p>
+    </div>
+    <div class="card">
+      <div class="price-row"><h3>3. VIP / Менторство (5 мест)</h3><span class="price">69 000 ₽</span></div>
+      <p>Личные созвоны 1-на-1 и доведение твоего стартапа/бота до запуска и первых денег.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: ИИ-АРСЕНАЛ -->
+  <section id="tab-ai" class="tab-page">
+    <div class="section-title">⚡ ИИ-Арсенал студии</div>
+    <div class="card" style="border-color: var(--lime);">
+      <div class="pill">#1 Главный инструмент</div>
+      <h3>🟠 Claude Code</h3>
+      <p>Лучший агент для архитектуры, 3D/2D/Whiteboard-контента, сложных фич, MCP-серверов и интерактивной разработки.</p>
+      <div class="tag-row">
+        <span class="tag">Plan Mode</span><span class="tag">MCP</span><span class="tag">Hooks</span><span class="tag">--worktree</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="pill" style="background: var(--blue); color: #fff;">#2 Системный инженер</div>
+      <h3>🔵 Codex</h3>
+      <p>Мощный терминальный инженер для моушн-дизайна, 2D Pixel, 3D Rig, Python/FFmpeg-движков, автотестов и параллельной делегации.</p>
+      <div class="tag-row">
+        <span class="tag">AGENTS.md</span><span class="tag">codex exec</span><span class="tag">Motion Design</span><span class="tag">QA</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="pill" style="background: #8b5cf6; color: #fff;">#3 Мультимодал и визуал</div>
+      <h3>🟣 Gemini (Google AI)</h3>
+      <p>Нативное видео+аудио зрение (смотрит и слушает Reels целиком), генерация комикс-каруселей с каноничным Гришей и живая TTS-озвучка.</p>
+      <div class="tag-row">
+        <span class="tag">Video+Audio QA</span><span class="tag">Карусели</span><span class="tag">Gemini TTS</span>
+      </div>
+    </div>
+    <button class="cta-btn" onclick="sendAction('wait_course', 'Хочу освоить всю связку на курсе')">🔥 Освоить всю связку на курсе (-30%)</button>
+  </section>
+
+  <!-- TAB 3: КЛУБ-ПОДПИСКА (5 ТРЕКОВ + ТЕСТОВАЯ ОПЛАТА) -->
+  <section id="tab-tracks" class="tab-page">
+    <div class="hero">
+      <div id="sub-badge" class="pro-badge pro-locked">🔒 СТАТУС: БЕСПЛАТНЫЙ ДОСТУП</div>
+      <h1>СОБЕРИ ПРОДУКТ ЗА 7 ДНЕЙ</h1>
+      <p>Выбираешь конкретную цель — и идёшь по шагам до готового продукта. Можно протестировать подписку прямо сейчас (0 ₽ в тестовом режиме)!</p>
+      <button id="sub-cta" class="cta-btn" onclick="openPayModal()">⚡ Подключить подписку (ТЕСТ · 0 ₽)</button>
+      <button id="sub-reset" class="cta-btn cta-secondary" style="display:none;" onclick="resetTestSub()">↺ Сбросить тестовую подписку</button>
+    </div>
+
+    <div class="section-title">5 готовых треков внутри подписки (1 990 ₽/мес)</div>
+    <div class="card">
+      <h3>🎬 Трек 1 · Контент-Завод Reels / Shorts</h3>
+      <p>Автосборка вертикальных видео, озвучка -14 LUFS, кинетические титры и Дофаминовая петля.</p>
+      <div class="track-unlock">✅ <b>Открыто (PRO):</b> Шаг 1: 4-шаговая Дофаминовая петля → Шаг 2: Авто-проверка LUFS/WPM → Шаг 3: Safe-Zone QA + 1 клик в Telegram!</div>
+    </div>
+    <div class="card">
+      <h3>🤖 Трек 2 · Telegram-бот с автоворонкой и оплатой</h3>
+      <p>Подписочный замок, выдача гайдов, рефералка, база SQLite и автопроверка Tribute / Prodamus.</p>
+      <div class="track-unlock">✅ <b>Открыто (PRO):</b> Шаг 1: Каркас на Python + SQLite → Шаг 2: Подписочный замок <code>getChatMember</code> → Шаг 3: Подключение Tribute за 15 мин!</div>
+    </div>
+    <div class="card">
+      <h3>📱 Трек 3 · Свой Telegram Mini App</h3>
+      <p>Красивое мобильное приложение прямо внутри Telegram (как то, которое ты сейчас листаешь!).</p>
+      <div class="track-unlock">✅ <b>Открыто (PRO):</b> Шаг 1: Шаблон Mini App с <code>telegram-web-app.js</code> → Шаг 2: Деплой на GitHub Pages (0$) → Шаг 3: Связка с ботом через <code>sendData</code>!</div>
+    </div>
+    <div class="card">
+      <h3>🌐 Трек 4 · Микро-SaaS / Лендинг за выходные</h3>
+      <p>От идеи и дизайна до живого домена, базы данных и приёма платежей.</p>
+      <div class="track-unlock">✅ <b>Открыто (PRO):</b> Шаг 1: 40-строчный <code>CLAUDE.md</code> → Шаг 2: Сборка на Next.js / FastAPI → Шаг 3: Деплой на Vercel + приём оплат!</div>
+    </div>
+    <div class="card">
+      <h3>🕵️ Трек 5 · AI-Парсер конкурентов и лидов (0$)</h3>
+      <p>Автоматический мониторинг каналов, Reels и сбор горячих заявок 24/7.</p>
+      <div class="track-unlock">✅ <b>Открыто (PRO):</b> Шаг 1: Локальный парсер TG/IG без API → Шаг 2: CUDA Whisper на ПК → Шаг 3: Утренний радар прямо в Telegram!</div>
+    </div>
+  </section>
+
+  <!-- SANDBOX SUBSCRIPTION MODAL -->
+  <div id="pay-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="pill">🧪 Тестовый чекаут (Sandbox)</div>
+      <h2>Клуб «Гриша Кодит PRO»</h2>
+      <p>
+        <b>Тариф:</b> 1 990 ₽ / мес (в тесте — <b>0 ₽</b>)<br/>
+        <b>Включено:</b> все 5 практических треков, шаблоны Claude Code + Codex и закрытые разборы.<br/><br/>
+        <i>Деньги не списываются — это проверка работы подписки внутри Mini App.</i>
+      </p>
+      <button class="cta-btn" onclick="confirmTestSub()">✅ Подтвердить тестовую оплату (0 ₽)</button>
+      <button class="cta-btn cta-secondary" onclick="closePayModal()">Отмена</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: ГАЙДЫ -->
+  <section id="tab-guides" class="tab-page">
+    <div class="section-title">📚 11 бесплатных гайдов из Reels</div>
+    <a class="guide-link" href="https://telegra.ph/TOKEN-4-nastrojki-chtoby-Codex-i-Claude-Code-ne-szhigali-limit-za-10-minut-12-11" target="_blank"><span>⚡ ТОКЕН — 4 настройки экономии лимита</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/Pyat-MCP-dlya-Claude-Code-ssylki-i-pervyj-test-12-11" target="_blank"><span>🔌 MCP — 5 лучших серверов для Claude Code</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/SKILL-kak-nauchit-Claude-Code-i-Codex-novym-navykam-za-1-komandu-12-11" target="_blank"><span>🧠 СКИЛЛ — find-skills за 1 команду</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/PAMYAT-3-korotkih-fajla-chtoby-II-agent-pomnil-tvoj-proekt-12-11" target="_blank"><span>💾 ПАМЯТЬ — 3 файла памяти для ИИ-агента</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/PERENOS-shablon-HANDOFFmd-chtoby-ne-teryat-kontekst-pri-smene-chata-ili-agenta-12-11" target="_blank"><span>🔄 ПЕРЕНОС — Шаблон HANDOFF.md</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/KNOPKA--shablon-TZ-dlya-Claude-Code-12-11" target="_blank"><span>🎯 КНОПКА — Шаблон ТЗ для Claude Code</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/BRIF-kak-chestno-sravnit-Claude-Code-i-Codex-na-odnoj-zadache-12-11-2" target="_blank"><span>⚖️ БРИФ — Сравнение Claude Code и Codex</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/Prompt-dlya-proverki-raboty-agenta-12-11" target="_blank"><span>✅ ТЕСТ — Промпт проверки работы агента</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/Materialy-iz-Reels-Grisha-Kodit-12-11" target="_blank"><span>🔋 ЛИМИТ — Продолжить задачу в новом чате</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/9-otkrytyh-repozitoriev-iz-rolika-12-11" target="_blank"><span>📦 РЕПО — 9 открытых репозиториев</span><span class="guide-arrow">→</span></a>
+    <a class="guide-link" href="https://telegra.ph/7-promptov-dlya-animacii-maskota-12-11" target="_blank"><span>🎨 МАСКОТ — 7 промптов для анимации</span><span class="guide-arrow">→</span></a>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="openTab('course', this)"><span class="ico">🎓</span><span>Курс</span></button>
+    <button class="nav-btn" onclick="openTab('ai', this)"><span class="ico">⚡</span><span>ИИ-Стек</span></button>
+    <button class="nav-btn" onclick="openTab('tracks', this)"><span class="ico">🔥</span><span>Клуб</span></button>
+    <button class="nav-btn" onclick="openTab('guides', this)"><span class="ico">📚</span><span>Гайды</span></button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#0b1020');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#0b1020');
+    }
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sendAction(action, label) {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify({ action, label }));
+      }
+      showToast('✅ ' + label + ' — записано!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function applySubUI(active) {
+      const badge = document.getElementById('sub-badge');
+      const cta = document.getElementById('sub-cta');
+      const rst = document.getElementById('sub-reset');
+      if (active) {
+        document.body.classList.add('pro-on');
+        badge.className = 'pro-badge pro-active';
+        badge.textContent = '🟢 PRO-КЛУБ АКТИВЕН (ТЕСТ · 30 ДНЕЙ)';
+        cta.style.display = 'none';
+        rst.style.display = 'block';
+      } else {
+        document.body.classList.remove('pro-on');
+        badge.className = 'pro-badge pro-locked';
+        badge.textContent = '🔒 СТАТУС: БЕСПЛАТНЫЙ ДОСТУП';
+        cta.style.display = 'block';
+        rst.style.display = 'none';
+      }
+    }
+
+    function openPayModal() {
+      document.getElementById('pay-modal').classList.add('open');
+    }
+
+    function closePayModal() {
+      document.getElementById('pay-modal').classList.remove('open');
+    }
+
+    function confirmTestSub() {
+      localStorage.setItem('grisha_test_pro', '1');
+      applySubUI(true);
+      closePayModal();
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify({ action: 'test_sub_activate', label: 'Тестовая PRO-подписка (30 дней)' }));
+      }
+      showToast('🎉 Тестовая PRO-подписка активирована! Все 5 треков открыты!');
+    }
+
+    function resetTestSub() {
+      localStorage.removeItem('grisha_test_pro');
+      applySubUI(false);
+      showToast('↺ Тестовая подписка сброшена');
+    }
+
+    applySubUI(localStorage.getItem('grisha_test_pro') === '1');
+  </script>
+</body>
+</html>
