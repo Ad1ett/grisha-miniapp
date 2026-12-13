@@ -7,12 +7,12 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #070a0d;
-      --surface: #0f1419;
-      --surface-2: #151c23;
+      --bg: #060914;
+      --surface: #0d1324;
+      --surface-2: #141d35;
       --border: rgba(255, 255, 255, 0.08);
-      --lime: #b8ff2c;
-      --lime-soft: rgba(184, 255, 44, 0.14);
+      --lime: #2b82ff;
+      --lime-soft: rgba(43, 130, 255, 0.14);
       --gold: #f0c259;
       --gold-soft: rgba(240, 194, 89, 0.13);
       --blue: #2f7bff;
@@ -33,7 +33,7 @@
     /* === SPLASH LOADER (Eclips-style "ЗАГРУЗКА СИСТЕМЫ") === */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 45%, #111b12 0%, #06090b 65%);
+      background: radial-gradient(circle at 50% 45%, #0e1d44 0%, #050812 65%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       transition: opacity 0.38s ease, visibility 0.38s ease;
     }
@@ -45,17 +45,17 @@
     .ring-wrap svg { position: absolute; inset: 0; transform: rotate(-90deg); }
     .ring-outer {
       position: absolute; inset: -14px; border-radius: 50%;
-      border: 1px dashed rgba(184, 255, 44, 0.25);
+      border: 1px dashed rgba(43, 130, 255, 0.25);
       animation: spin 10s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .ring-pct {
       font-size: 34px; font-weight: 900; letter-spacing: -1px;
-      color: var(--lime); text-shadow: 0 0 24px rgba(184, 255, 44, 0.55);
+      color: var(--lime); text-shadow: 0 0 24px rgba(43, 130, 255, 0.55);
     }
     .splash-label {
       margin-top: 26px; font-size: 11px; letter-spacing: 3.2px;
-      text-transform: uppercase; color: rgba(184, 255, 44, 0.72); font-weight: 700;
+      text-transform: uppercase; color: rgba(43, 130, 255, 0.72); font-weight: 700;
     }
 
     /* === TOP HEADER PILL === */
@@ -69,7 +69,7 @@
     .avatar {
       width: 38px; height: 38px; border-radius: 50%;
       border: 2px solid var(--lime); object-fit: cover;
-      box-shadow: 0 0 14px rgba(184, 255, 44, 0.28);
+      box-shadow: 0 0 14px rgba(43, 130, 255, 0.28);
     }
     .brand-name { font-size: 16px; font-weight: 900; letter-spacing: -0.2px; }
     .brand-tag { font-size: 10.5px; color: var(--lime); font-weight: 700; letter-spacing: 0.4px; }
@@ -82,7 +82,7 @@
       border: none; background: transparent; color: var(--muted);
       font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px; cursor: pointer;
     }
-    .curr-btn.active { background: var(--lime); color: #070a0d; }
+    .curr-btn.active { background: linear-gradient(135deg, #0d5bff 0%, #3b96ff 100%); color: #ffffff; }
     .icon-btn {
       width: 30px; height: 30px; border-radius: 50%; border: none;
       background: transparent; color: var(--text); font-size: 14px;
@@ -106,7 +106,7 @@
     /* === MARQUEE TICKER === */
     .ticker-wrap {
       overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      padding: 8px 0; margin: 0 -14px 16px; background: rgba(184, 255, 44, 0.03);
+      padding: 8px 0; margin: 0 -14px 16px; background: rgba(43, 130, 255, 0.03);
     }
     .ticker {
       display: flex; gap: 24px; white-space: nowrap;
@@ -121,7 +121,7 @@
 
     /* === INTERACTIVE CALCULATOR CARD (Eclips-style slider) === */
     .calc-card {
-      background: linear-gradient(180deg, #12181f 0%, #0d1217 100%);
+      background: linear-gradient(180deg, #10182e 0%, #0b1122 100%);
       border: 1px solid var(--border); border-radius: var(--radius);
       padding: 18px 16px; margin-bottom: 16px;
     }
@@ -129,7 +129,7 @@
     .calc-num {
       font-size: 30px; font-weight: 900; color: var(--lime);
       letter-spacing: -0.8px; margin: 6px 0 12px;
-      text-shadow: 0 0 20px rgba(184, 255, 44, 0.25);
+      text-shadow: 0 0 20px rgba(43, 130, 255, 0.25);
     }
     .calc-num span { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: 0.4px; }
     input[type="range"].eclips-slider {
@@ -139,8 +139,8 @@
     }
     input[type="range"].eclips-slider::-webkit-slider-thumb {
       -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
-      background: #070a0d; border: 4px solid var(--lime);
-      box-shadow: 0 0 14px rgba(184, 255, 44, 0.65); cursor: pointer;
+      background: #060914; border: 4px solid var(--lime);
+      box-shadow: 0 0 14px rgba(43, 130, 255, 0.65); cursor: pointer;
     }
     .slider-labels {
       display: flex; justify-content: space-between; font-size: 11px;
@@ -172,7 +172,7 @@
       background: var(--surface-2); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
     }
-    .list-ico.lime { background: var(--lime-soft); border-color: rgba(184, 255, 44, 0.35); }
+    .list-ico.lime { background: var(--lime-soft); border-color: rgba(43, 130, 255, 0.35); }
     .list-ico.gold { background: var(--gold-soft); border-color: rgba(240, 194, 89, 0.35); }
     .list-title { font-size: 14.5px; font-weight: 800; }
     .list-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -189,8 +189,8 @@
     .tariff-card {
       flex: 0 0 88%; scroll-snap-align: center;
       border-radius: 24px; padding: 20px 18px; position: relative;
-      border: 1.5px solid rgba(184, 255, 44, 0.35);
-      background: linear-gradient(165deg, #1a2811 0%, #0d140c 60%, #090d0b 100%);
+      border: 1.5px solid rgba(43, 130, 255, 0.35);
+      background: linear-gradient(165deg, #0f214f 0%, #0a132c 60%, #070b18 100%);
     }
     .tariff-card.gold-tier {
       border-color: rgba(240, 194, 89, 0.4);
@@ -230,7 +230,7 @@
     /* Accordion inside tariff */
     .acc-btn {
       width: 100%; display: flex; justify-content: space-between; align-items: center;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(184, 255, 44, 0.3);
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(43, 130, 255, 0.3);
       border-radius: 14px; padding: 12px 14px; color: var(--text);
       font-size: 13.5px; font-weight: 800; cursor: pointer; margin-bottom: 12px;
     }
@@ -247,8 +247,8 @@
     .cta-btn {
       width: 100%; border: none; border-radius: 15px; padding: 14px 16px;
       font-size: 14.5px; font-weight: 900; cursor: pointer;
-      background: var(--lime); color: #070a0d;
-      box-shadow: 0 6px 20px rgba(184, 255, 44, 0.25);
+      background: linear-gradient(135deg, #0d5bff 0%, #3b96ff 100%); color: #ffffff;
+      box-shadow: 0 6px 20px rgba(43, 130, 255, 0.25);
     }
     .cta-btn:active { transform: scale(0.985); }
     .cta-btn.gold { background: var(--gold); color: #0b0a08; box-shadow: 0 6px 20px rgba(240, 194, 89, 0.25); }
@@ -259,16 +259,16 @@
 
     /* === CONCEPT BOT SHOWCASE (Center Floating Button Tab) === */
     .radar-card {
-      background: radial-gradient(circle at 50% 20%, rgba(184, 255, 44, 0.14) 0%, #0b1014 65%);
-      border: 1.5px solid rgba(184, 255, 44, 0.4); border-radius: 24px;
+      background: radial-gradient(circle at 50% 20%, rgba(43, 130, 255, 0.14) 0%, #0a1022 65%);
+      border: 1.5px solid rgba(43, 130, 255, 0.4); border-radius: 24px;
       padding: 20px 18px; margin-bottom: 14px; text-align: center;
     }
     .radar-circle {
       width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px;
       border: 2px solid var(--lime); position: relative;
-      background: radial-gradient(circle, rgba(184,255,44,0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(43,130,255,0.18) 0%, transparent 70%);
       display: flex; align-items: center; justify-content: center; font-size: 36px;
-      box-shadow: 0 0 32px rgba(184, 255, 44, 0.28);
+      box-shadow: 0 0 32px rgba(43, 130, 255, 0.28);
     }
     .stat-row {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0;
@@ -333,9 +333,9 @@
     .center-fab {
       width: 68px; height: 68px; border-radius: 50%; margin: -24px auto 0;
       border: 2.5px solid var(--lime); cursor: pointer;
-      background: radial-gradient(circle at 35% 30%, #263d12 0%, #0d1609 75%);
-      color: var(--lime); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 26px rgba(184, 255, 44, 0.45), inset 0 0 14px rgba(184, 255, 44, 0.25);
+      background: radial-gradient(circle at 35% 30%, #1659ff 0%, #091d52 75%);
+      color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 26px rgba(43, 130, 255, 0.45), inset 0 0 14px rgba(43, 130, 255, 0.25);
       transition: transform 0.15s;
     }
     .center-fab:active { transform: scale(0.94); }
@@ -366,7 +366,7 @@
     .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.48; }
     .toast {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: var(--lime); color: #070a0d; font-weight: 900; font-size: 13px;
+      background: linear-gradient(135deg, #0d5bff 0%, #3b96ff 100%); color: #ffffff; font-weight: 900; font-size: 13px;
       padding: 10px 16px; border-radius: 999px; display: none; z-index: 999;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
@@ -378,8 +378,8 @@
     <div class="ring-wrap">
       <div class="ring-outer"></div>
       <svg width="156" height="156" viewBox="0 0 156 156">
-        <circle cx="78" cy="78" r="68" fill="none" stroke="rgba(184,255,44,0.14)" stroke-width="6" />
-        <circle id="splash-arc" cx="78" cy="78" r="68" fill="none" stroke="#b8ff2c" stroke-width="6"
+        <circle cx="78" cy="78" r="68" fill="none" stroke="rgba(43,130,255,0.14)" stroke-width="6" />
+        <circle id="splash-arc" cx="78" cy="78" r="68" fill="none" stroke="#2b82ff" stroke-width="6"
                 stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="427" />
       </svg>
       <div id="splash-pct" class="ring-pct">0%</div>
@@ -691,8 +691,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor('#070a0d');
-      if (tg.setBackgroundColor) tg.setBackgroundColor('#070a0d');
+      if (tg.setHeaderColor) tg.setHeaderColor('#060914');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#060914');
     }
 
     // === SMOOTH 0.75s SPLASH LOADER ===
@@ -777,7 +777,7 @@
       const s = document.getElementById('calc-slider');
       const n = parseInt(s.value, 10);
       const pct = ((n - 1) / 11) * 100;
-      s.style.background = `linear-gradient(90deg, #b8ff2c ${pct}%, #26313d ${pct}%)`;
+      s.style.background = `linear-gradient(90deg, #2b82ff ${pct}%, #26313d ${pct}%)`;
       const word = n === 1 ? 'проект' : (n >= 2 && n <= 4 ? 'проекта' : 'проектов');
       document.getElementById('calc-proj-txt').textContent = n + ' ' + word;
       const unitKzt = 150000;
