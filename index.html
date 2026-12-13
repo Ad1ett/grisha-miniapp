@@ -257,29 +257,66 @@
       box-shadow: none; margin-top: 8px; font-size: 13px; padding: 12px;
     }
 
-    /* === CONCEPT BOT SHOWCASE (Center Floating Button Tab) === */
+    /* === CONCEPT BOT SHOWCASE (Obsidian Midnight Brand Canon) === */
     .radar-card {
-      background: radial-gradient(circle at 50% 20%, rgba(43, 130, 255, 0.14) 0%, #0a1022 65%);
-      border: 1.5px solid rgba(43, 130, 255, 0.4); border-radius: 24px;
-      padding: 20px 18px; margin-bottom: 14px; text-align: center;
+      background: linear-gradient(145deg, #010204 0%, #101b2c 55%, #2e425c 100%);
+      border: 1.5px solid rgba(143, 168, 200, 0.34); border-radius: 24px;
+      padding: 22px 18px; margin-bottom: 14px; text-align: center;
+      box-shadow: 0 18px 44px rgba(1, 2, 4, 0.65);
     }
     .radar-circle {
-      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px;
-      border: 2px solid var(--lime); position: relative;
-      background: radial-gradient(circle, rgba(43,130,255,0.18) 0%, transparent 70%);
-      display: flex; align-items: center; justify-content: center; font-size: 36px;
-      box-shadow: 0 0 32px rgba(43, 130, 255, 0.28);
+      width: 118px; height: 118px; border-radius: 50%; margin: 0 auto 14px;
+      border: 2px solid rgba(248, 251, 255, 0.72); position: relative;
+      background: #010204; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 36px rgba(143, 168, 200, 0.28);
+    }
+    .radar-circle img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .concept-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 8px;
+      background: rgba(143, 168, 200, 0.14); color: #f8fbff;
+      border: 1px solid rgba(143, 168, 200, 0.35);
+    }
+    .concept-pills {
+      display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px;
+    }
+    .concept-pills span {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(248, 251, 255, 0.06); color: #c7d7eb;
+      border: 1px solid rgba(143, 168, 200, 0.26);
+    }
+    .concept-card {
+      background: linear-gradient(160deg, #070b12 0%, #111b2a 100%);
+      border: 1px solid rgba(143, 168, 200, 0.24);
+      border-radius: 18px; padding: 15px; margin-bottom: 10px;
+    }
+    .concept-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #f8fbff; }
+    .concept-card p { margin: 0; font-size: 13px; color: #9db2cc; line-height: 1.48; }
+    .concept-cta {
+      width: 100%; border: 0; border-radius: 14px; padding: 14px 16px;
+      background: #f8fbff; color: #050911; font-size: 14.5px; font-weight: 900;
+      cursor: pointer; display: block; text-align: center; text-decoration: none;
+      box-shadow: 0 10px 26px rgba(143, 168, 200, 0.22);
+    }
+    .concept-cta.ghost {
+      background: rgba(248, 251, 255, 0.07); color: #f8fbff;
+      border: 1px solid rgba(143, 168, 200, 0.35); box-shadow: none; margin-top: 8px;
+      font-size: 13.5px; padding: 12px 16px;
     }
     .stat-row {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0;
     }
     .stat-box {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      background: rgba(248, 251, 255, 0.05); border: 1px solid rgba(143, 168, 200, 0.24);
       border-radius: 14px; padding: 10px 6px;
     }
-    .stat-box b { display: block; font-size: 20px; color: var(--lime); font-weight: 900; }
-    .stat-box span { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .stat-box.red b { color: #ff5b6b; }
+    .stat-box b { display: block; font-size: 20px; color: #f8fbff; font-weight: 900; }
+    .stat-box span { font-size: 11px; color: #8fa8c8; font-weight: 700; }
+    .stat-box.red b { color: #ff6b7a; }
 
     /* === GENERIC CARDS & GUIDES === */
     .card {
@@ -517,31 +554,39 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- TAB 3 (CENTER FAB): ЗАКРЫТЫЙ БОТ «КОНЦЕПТ» (СТРОГО PRO!) -->
+  <!-- TAB 3 (CENTER FAB): ЗАКРЫТЫЙ БОТ «КОНЦЕПТ» (OBSIDIAN MIDNIGHT) -->
   <!-- ========================================================= -->
   <section id="tab-concept" class="tab-page">
     <div class="radar-card">
-      <div class="radar-circle">📡</div>
-      <div class="t-badge">🔒 ЗАКРЫТЫЙ ДОСТУП · ТОЛЬКО В КЛУБЕ PRO</div>
-      <h2 style="margin:4px 0 8px; font-size:22px; font-weight:900;">Бот «КОНЦЕПТ» (CONCEPT)</h2>
-      <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted); line-height:1.48;">
-        Кидаешь ему 30 ссылок на Reels — через 5 минут бот сам вытаскивает рабочие скиллы, визуальные стили и сильные идеи, а воду отправляет в корзину.
-      </p>
-      <div class="stat-row">
-        <div class="stat-box"><b>03</b><span>скилла</span></div>
-        <div class="stat-box"><b>05</b><span>стилей</span></div>
-        <div class="stat-box red"><b>−10</b><span>воды удалено</span></div>
+      <div class="radar-circle">
+        <img src="concept_avatar.jpg?v=6" alt="CONCEPT" />
       </div>
-      <button class="cta-btn" onclick="openPayModal('Клуб «Гриша PRO» + доступ к боту «КОНЦЕПТ»', getCurrPrice('7 900 ₸/мес', '1 490 ₽/мес'))">🔓 Получить доступ в Клубе PRO</button>
+      <div class="concept-badge">✦ AI-РАДАР REELS · ДОСТУП В КЛУБЕ PRO</div>
+      <h2 style="margin:4px 0 6px; font-size:24px; font-weight:900; letter-spacing:0.06em; color:#f8fbff;">CONCEPT</h2>
+      <p style="margin:0 0 10px; font-size:13.5px; color:#9db2cc; line-height:1.48;">
+        Кидаешь ссылку на любой Reels, Shorts или TikTok — за 5 секунд получаешь рентген ролика, оценку виральности, 3 хука и готовый сценарий под свою нишу.
+      </p>
+      <div class="concept-pills">
+        <span>ХУКИ 0–3с</span>
+        <span>СТИЛИ</span>
+        <span>СЦЕНАРИИ</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><b>15/д</b><span>разборов в PRO</span></div>
+        <div class="stat-box"><b>5 сек</b><span>рентген Reels</span></div>
+        <div class="stat-box red"><b>0%</b><span>воды в базе</span></div>
+      </div>
+      <a class="concept-cta" href="https://t.me/concept_grisha_bot" target="_blank">✦ Открыть @concept_grisha_bot (1 тест)</a>
+      <button class="concept-cta ghost" onclick="openPayModal('Клуб «Гриша PRO» + безлимитный CONCEPT', getCurrPrice('7 900 ₸/мес', '1 490 ₽/мес'))">🔓 Полный доступ через Клуб PRO</button>
     </div>
 
-    <div class="card">
-      <div class="card-top"><h3>Почему «КОНЦЕПТ» не выложен бесплатно?</h3></div>
-      <p>Это наш живой рабочий инструмент студии, который экономит по 2–3 часа каждый день на разборе конкурентов и трендов. Доступ к нему открыт <b>только участникам закрытого PRO-канала</b>.</p>
+    <div class="concept-card">
+      <h3>Почему «CONCEPT» не выложен бесплатно?</h3>
+      <p>Это наш живой рабочий инструмент студии, который экономит по 2–3 часа каждый день на разборе конкурентов и трендов. 1 пробный разбор открыт каждому, полный доступ — <b>только участникам закрытого PRO-канала</b>.</p>
     </div>
-    <div class="card">
-      <div class="card-top"><h3>Что умеет бот внутри PRO</h3></div>
-      <p>• Смотрит и слушает видео целиком (хук, темп, визуал, монтаж)<br/>• По кнопке <b>«Скопировать стиль»</b>, <b>«В банк идей»</b> или <b>«На заметку ИИ»</b> ставит задачи команде агентов<br/>• Отсеивает пустые ролики с водой и бережёт твои охваты</p>
+    <div class="concept-card">
+      <h3>Что сохраняется в твоей личной базе</h3>
+      <p>• 🎨 <b>Стили</b>, 💡 <b>Идеи</b> и 📌 <b>Заметки</b> — независимые кнопки-тумблеры в 1 клик<br/>• 🎯 <b>3 хука (0–3с)</b> и ✍️ <b>Полный сценарий</b> с мгновенным кэшем<br/>• 📤 <b>Экспорт всей базы в .txt</b> — без чужих данных и без «воды»</p>
     </div>
   </section>
 
