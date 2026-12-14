@@ -469,6 +469,16 @@
       </div>
     </div>
 
+    <!-- CONCEPT PROMO (above calculator: first reason to open the app) -->
+    <div onclick="switchTab('concept')" style="cursor:pointer; margin:14px 0; padding:16px; border-radius:20px; background:linear-gradient(135deg,#010204 0%,#0D1522 55%,#2E425C 100%); border:1px solid rgba(143,168,200,.25); display:flex; gap:14px; align-items:center;">
+      <img src="concept_avatar.jpg?v=6" alt="CONCEPT" style="width:64px; height:64px; border-radius:16px; flex:none;" />
+      <div style="min-width:0;">
+        <div style="font-size:11px; letter-spacing:.12em; color:#8FA8C8; font-weight:800;">CONCEPT · РАЗБОР REELS</div>
+        <div style="font-size:16px; font-weight:900; color:#F8FBFF; line-height:1.25; margin:4px 0;">Кинь чужой залетевший Reels и узнай, чем он цепляет</div>
+        <div style="font-size:12.5px; color:#9db2cc; line-height:1.4;">Хук первых 3 секунд, монтаж, удержание и промпт для Claude Code. Открыть →</div>
+      </div>
+    </div>
+
     <!-- INTERACTIVE INCOME & TIME-SAVING CALCULATOR -->
     <div class="calc-card">
       <div class="calc-title">Сколько приносят <span id="calc-proj-txt">4 проекта</span> в месяц на Claude Code + Codex</div>
@@ -576,7 +586,7 @@
         <div class="stat-box"><b>5 сек</b><span>рентген Reels</span></div>
         <div class="stat-box red"><b>0%</b><span>воды в базе</span></div>
       </div>
-      <a class="concept-cta" href="https://t.me/concept_grisha_bot" target="_blank">✦ Открыть @concept_grisha_bot (1 тест)</a>
+      <a class="concept-cta" href="https://t.me/concept_grisha_bot" target="_blank">✦ Открыть @concept_grisha_bot</a>
       <button class="concept-cta ghost" onclick="openPayModal('Клуб «Гриша PRO» + безлимитный CONCEPT', getCurrPrice('7 900 ₸/мес', '1 490 ₽/мес'))">🔓 Полный доступ через Клуб PRO</button>
     </div>
 
@@ -913,13 +923,18 @@
       closePayModal();
     }
 
+    // Mini App opens from inline/menu buttons, where tg.sendData() does nothing.
+    // So we hand off to the bot via a deep link: the bot saves the request and
+    // only then confirms it with a message. We never claim success here.
     function sendAction(action, label) {
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      if (tg && tg.sendData) tg.sendData(JSON.stringify({ action, label }));
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      const link = 'https://t.me/grisha_codes_bot?start=' + encodeURIComponent(action);
       const t = document.getElementById('toast');
-      t.textContent = '✅ ' + label + ' — записано!';
+      t.textContent = 'Открываю бота. Подтверждение придёт сообщением';
       t.style.display = 'block';
       setTimeout(() => { t.style.display = 'none'; }, 2600);
+      if (tg && tg.openTelegramLink) { tg.openTelegramLink(link); setTimeout(() => tg.close && tg.close(), 400); }
+      else window.open(link, '_blank');
     }
 
     updateCalc();
