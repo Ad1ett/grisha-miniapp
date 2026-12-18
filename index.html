@@ -379,6 +379,65 @@
     .center-fab .fab-ico { font-size: 22px; line-height: 1; }
     .center-fab .fab-txt { font-size: 8.5px; font-weight: 900; letter-spacing: 0.5px; margin-top: 2px; text-transform: uppercase; }
 
+    /* === AI-DUOLINGO TRAINER === */
+    .duo-card {
+      background: linear-gradient(155deg, #0f1b33 0%, #091020 70%, #070b15 100%);
+      border: 1.5px solid rgba(43, 130, 255, 0.36);
+      border-radius: 22px; padding: 16px; margin-bottom: 16px;
+    }
+    .duo-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .duo-title { font-size: 15px; font-weight: 900; color: #f5f7fa; }
+    .duo-stats { display: flex; gap: 6px; }
+    .duo-pill {
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f5f7fa; white-space: nowrap;
+    }
+    .duo-pill.fire { color: #ffb347; border-color: rgba(255, 179, 71, 0.35); background: rgba(255, 179, 71, 0.1); }
+    .duo-pill.xp { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.35); background: rgba(125, 211, 252, 0.1); }
+    .duo-bar-wrap {
+      height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08);
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .duo-bar {
+      height: 100%; width: 20%; border-radius: 999px;
+      background: linear-gradient(90deg, #2b82ff 0%, #34d399 100%);
+      transition: width 0.3s ease;
+    }
+    .duo-meta { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px; }
+    .duo-q { font-size: 14.5px; font-weight: 800; line-height: 1.38; margin: 0 0 12px; color: #f5f7fa; }
+    .duo-opts { display: flex; flex-direction: column; gap: 8px; }
+    .duo-opt {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(143, 168, 200, 0.22);
+      color: #e8edf2; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .duo-opt:active { transform: scale(0.99); }
+    .duo-opt.correct { background: rgba(52, 211, 153, 0.16); border-color: #34d399; color: #d1fae5; }
+    .duo-opt.wrong { background: rgba(255, 107, 122, 0.16); border-color: #ff6b7a; color: #ffe4e6; }
+    .duo-opt:disabled { cursor: default; }
+    .duo-feedback {
+      margin-top: 10px; font-size: 12.5px; line-height: 1.42; color: #d6dde6;
+      padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.28);
+      border-left: 3px solid var(--lime); display: none;
+    }
+    .duo-feedback.show { display: block; }
+    .duo-feedback.ok { border-left-color: #34d399; }
+    .duo-feedback.err { border-left-color: #ff6b7a; }
+    .tariff-card.concept-tier {
+      border-color: rgba(143, 168, 200, 0.36);
+      background: linear-gradient(165deg, #0d1522 0%, #070b12 60%, #010204 100%);
+    }
+    .concept-tier .t-badge { background: rgba(143, 168, 200, 0.16); color: #8fa8c8; }
+    .concept-tier .t-head { color: #f8fbff; }
+    .concept-tier .t-bullets li::before { color: #7dd3fc; }
+    .concept-tier .outcome-box { border-left-color: #7dd3fc; }
+    .concept-tier .outcome-label { color: #7dd3fc; }
+    .concept-tier .acc-btn { border-color: rgba(143, 168, 200, 0.3); }
+
     /* === TABS, MODALS, TOAST === */
     .tab-page { display: none; }
     .tab-page.active { display: block; animation: fadeIn 0.22s ease; }
@@ -516,7 +575,7 @@
         <div class="list-left">
           <div class="list-ico">📚</div>
           <div>
-            <div class="list-title">22 бесплатных гайда из Reels</div>
+            <div class="list-title">27 бесплатных гайдов из Reels</div>
             <div class="list-sub">Хуки, MCP, память, промпты и разборы</div>
           </div>
         </div>
@@ -539,6 +598,24 @@
   <!-- TAB 2: ТРЕКИ (5 ПРАКТИЧЕСКИХ ТРЕКОВ КЛУБА) -->
   <!-- ========================================================= -->
   <section id="tab-tracks" class="tab-page">
+    <div class="duo-card" id="duo-trainer">
+      <div class="duo-head">
+        <div class="duo-title">🎮 AI-Тренажёр (формат Duolingo)</div>
+        <div class="duo-stats">
+          <span class="duo-pill fire" id="duo-streak">🔥 0 дн</span>
+          <span class="duo-pill xp" id="duo-xp">⚡ 0 XP</span>
+        </div>
+      </div>
+      <div class="duo-bar-wrap"><div class="duo-bar" id="duo-bar"></div></div>
+      <div id="duo-body">
+        <div class="duo-meta" id="duo-meta">ВОПРОС 1 / 5 · +50 XP</div>
+        <p class="duo-q" id="duo-q"></p>
+        <div class="duo-opts" id="duo-opts"></div>
+        <div class="duo-feedback" id="duo-feedback"></div>
+        <button class="cta-btn" id="duo-next" style="display:none; margin-top:10px;" onclick="duoNext()">Следующий вопрос →</button>
+      </div>
+    </div>
+
     <div class="sec-label" style="margin-top:4px;">5 ПРАКТИЧЕСКИХ ТРЕКОВ · НАЖМИ НА ЛЮБОЙ</div>
 
     <div class="card clickable" onclick="openTrack('reels')">
@@ -587,7 +664,7 @@
         <div class="stat-box red"><b>0%</b><span>воды в базе</span></div>
       </div>
       <a class="concept-cta" href="https://t.me/concept_grisha_bot" target="_blank">✦ Открыть @concept_grisha_bot</a>
-      <button class="concept-cta ghost" onclick="openPayModal('Клуб «Гриша PRO» + безлимитный CONCEPT', getCurrPrice('7 900 ₸/мес', '1 490 ₽/мес'))">🔓 Полный доступ через Клуб PRO</button>
+      <button class="concept-cta ghost" onclick="openPayModal('Клуб «Гриша PRO» + безлимитный CONCEPT', getCurrPrice('11 900 ₸/мес', '1 990 ₽/мес'))">🔓 Полный доступ через Клуб PRO</button>
     </div>
 
     <div class="concept-card">
@@ -605,8 +682,13 @@
   <!-- ========================================================= -->
   <section id="tab-guides" class="tab-page">
     <div class="sec-label" style="margin-top:4px;">📚 27 БЕСПЛАТНЫХ ГАЙДОВ ИЗ REELS</div>
-    <input id="guide-search" class="search-input" type="text" placeholder="🔍 Поиск по слову (например: СЫЩИК, ТЕКСТ, СЛОП, КОНЦЕПТ)..." oninput="filterGuides()" />
+    <input id="guide-search" class="search-input" type="text" placeholder="🔍 Поиск по слову (например: ЁЛКА, ИТОГИ, ПРОМПТ)..." oninput="filterGuides()" />
     <div id="guides-list">
+      <!-- PACK5 BEGIN -->
+      <a class="guide-link" href="pack5-elka.html" target="_blank"><span>ЁЛКА — Как оставить Telegram-бота онлайн, когда домашний ПК выключен</span><span class="guide-arrow">→</span></a>
+      <a class="guide-link" href="pack5-itogi.html" target="_blank"><span>ИТОГИ — Пять ИИ-инструментов, которые я оставил в 2026 году</span><span class="guide-arrow">→</span></a>
+      <a class="guide-link" href="pack5-prompt.html" target="_blank"><span>ПРОМПТ — Как получить задание для своего рилса в CONCEPT</span><span class="guide-arrow">→</span></a>
+      <!-- PACK5 END -->
       <a class="guide-link" href="https://telegra.ph/SYSHCHIK--Besplatnaya-banda-II-syshchikov-Strix-vmesto-audita-za-18-000-12-14" target="_blank"><span>🕵️ СЫЩИК — Банда ИИ-сыщиков Strix вместо аудита за $18 000</span><span class="guide-arrow">→</span></a>
       <a class="guide-link" href="https://telegra.ph/TEKST--Navyk-Ochelovechivatel-dlya-Claude-Code-po-state-Vikipedii-12-14" target="_blank"><span>✍️ ТЕКСТ — Навык «Очеловечиватель» для Claude Code</span><span class="guide-arrow">→</span></a>
       <a class="guide-link" href="https://telegra.ph/SLOP--Kak-ubrat-nejroslop-iz-sajta-za-1-prompt-Claude-Code--Codex-12-13" target="_blank"><span>🧹 СЛОП — Убрать нейрослоп из сайта за 1 промпт</span><span class="guide-arrow">→</span></a>
@@ -645,6 +727,27 @@
     <div class="carousel-hint">← Листай карточки влево / вправо →</div>
 
     <div class="tariff-track">
+      <!-- CARD 0: CONCEPT (ТОЛЬКО БОТ 24/7) -->
+      <div class="tariff-card concept-tier">
+        <div class="t-badge">📡 ТОЛЬКО БОТ 24/7</div>
+        <h2 class="t-head">CONCEPT</h2>
+        <p class="t-sub">Личный AI-радар Reels в Telegram для тех, кому нужен быстрый разбор без лишнего</p>
+        <ul class="t-bullets">
+          <li>До <b>15 разборов Reels / Shorts / TikTok в день</b></li>
+          <li>Выжимка хука 0–3с, монтажа, удержания и база стилей</li>
+          <li>Кнопка <b>«Промпт для Claude»</b> + экспорт в .txt</li>
+        </ul>
+        <div class="outcome-box">
+          <div class="outcome-label">ДЛЯ КОГО</div>
+          <p>Для авторов, монтажёров и SMM-спецов: кидаешь ссылку — за 5 секунд забираешь структуру и готовое ТЗ.</p>
+        </div>
+        <div class="t-price-box">
+          <div class="t-price-label">СТОИМОСТЬ ПОДПИСКИ</div>
+          <div class="t-price-val price" data-kzt="4 900 ₸ / мес" data-rub="790 ₽ / мес">4 900 ₸ / мес</div>
+          <button class="cta-btn" onclick="openPayModal('Бот «CONCEPT» 24/7 (только AI-радар Reels)', getCurrPrice('4 900 ₸/мес', '790 ₽/мес'))">📡 Подключить CONCEPT</button>
+        </div>
+      </div>
+
       <!-- CARD 1: КЛУБ ГРИША PRO (ЛАЙМОВЫЙ) -->
       <div class="tariff-card">
         <div class="t-badge">⚡ ОТКРЫТ ПРЯМО СЕЙЧАС</div>
@@ -670,8 +773,8 @@
         </div>
         <div class="t-price-box">
           <div class="t-price-label">СТОИМОСТЬ ПОДПИСКИ</div>
-          <div class="t-price-val price" data-kzt="7 900 ₸ / мес" data-rub="1 490 ₽ / мес">7 900 ₸ / мес</div>
-          <button class="cta-btn" onclick="openPayModal('Клуб «Гриша PRO» (5 треков + Закрытый PRO-канал + бот КОНЦЕПТ)', getCurrPrice('7 900 ₸/мес', '1 490 ₽/мес'))">💳 Вступить через Tribute</button>
+          <div class="t-price-val price" data-kzt="11 900 ₸ / мес" data-rub="1 990 ₽ / мес">11 900 ₸ / мес</div>
+          <button class="cta-btn" onclick="openPayModal('Клуб «Гриша PRO» (5 треков + Закрытый PRO-канал + бот CONCEPT)', getCurrPrice('11 900 ₸/мес', '1 990 ₽/мес'))">💳 Вступить через Tribute</button>
         </div>
       </div>
 
@@ -704,6 +807,27 @@
           <button class="cta-btn gold" onclick="sendAction('wait_course', 'Предзапись на Полный курс (−30%)')">🎓 Занять место со скидкой −30%</button>
         </div>
       </div>
+
+      <!-- CARD 3: АВТОМАТИЗАЦИЯ ПОД КЛЮЧ (PILOT RPA / KODES) -->
+      <div class="tariff-card concept-tier">
+        <div class="t-badge">🛠 ВНЕДРЕНИЕ ПОД КЛЮЧ</div>
+        <h2 class="t-head">Pilot RPA / KODES</h2>
+        <p class="t-sub">Настройка автопостинга, автоответов и локального ИИ-пульта ПК под твой бизнес</p>
+        <ul class="t-bullets">
+          <li><b>PilotBot RPA:</b> автовыкладка Reels + активация воронок (0 токенов)</li>
+          <li><b>KODES Desktop:</b> гибридный LLM-каскад + управление ПК с Telegram</li>
+          <li>Индивидуальная сборка, тест и передача рабочих скриптов</li>
+        </ul>
+        <div class="outcome-box">
+          <div class="outcome-label">ФОРМАТ</div>
+          <p>Для агентств, экспертов и команд: обсуждаем задачу в личке, оцениваем сроки и сдаём готовое решение.</p>
+        </div>
+        <div class="t-price-box">
+          <div class="t-price-label">СТОИМОСТЬ ВНЕДРЕНИЯ</div>
+          <div class="t-price-val price" data-kzt="от 29 900 ₸" data-rub="от 5 500 ₽">от 29 900 ₸</div>
+          <a class="cta-btn" style="display:block; text-align:center; text-decoration:none;" href="https://t.me/ad1eet" target="_blank">💬 Обсудить задачу с @ad1eet</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -714,7 +838,7 @@
       <h2 id="track-title">Название трека</h2>
       <p id="track-sub"></p>
       <div id="track-steps"></div>
-      <button class="cta-btn" onclick="closeTrackModal(); openPayModal('Клуб «Гриша PRO» (все 5 треков + PRO-канал)', getCurrPrice('7 900 ₸/мес', '1 490 ₽/мес'))">💳 Открыть доступ в Клубе PRO</button>
+      <button class="cta-btn" onclick="closeTrackModal(); openPayModal('Клуб «Гриша PRO» (все 5 треков + PRO-канал + CONCEPT)', getCurrPrice('11 900 ₸/мес', '1 990 ₽/мес'))">💳 Открыть доступ в Клубе PRO</button>
       <button class="cta-btn ghost" onclick="closeTrackModal()">Закрыть</button>
     </div>
   </div>
@@ -859,7 +983,145 @@
       document.querySelectorAll('.price').forEach(el => {
         el.textContent = c === 'KZT' ? el.dataset.kzt : el.dataset.rub;
       });
-      updateCalc();
+      const DUO_QUESTIONS = [
+      {
+        tag: 'CLAUDE CODE',
+        q: 'Что даёт короткий файл CLAUDE.md в корне проекта?',
+        opts: ['Хранит правила и архитектуру, чтобы агент не путался', 'Увеличивает скорость интернета', 'Автоматически покупает домен'],
+        ans: 0,
+        ok: 'Точно! Чёткий CLAUDE.md экономит до 50% лимита и убирает лишние переделки.',
+        err: 'Не совсем: CLAUDE.md — это памятка с правилами проекта, чтобы Claude Code держал контекст.',
+      },
+      {
+        tag: 'CODEX',
+        q: 'Как выгоднее ставить задачу Codex на GPT-6.3 Astra?',
+        opts: ['10 мелких сообщений подряд', 'Один чёткий бриф сразу на пачку файлов + тест', 'Всегда держать максимальный режим на мелочах'],
+        ans: 1,
+        ok: 'Верно! Один чистый бриф на пакетную сборку экономит квоту в 3–5 раз.',
+        err: 'Лучше собирать один чёткий бриф на пачку файлов и проверку — так тратится в разы меньше лимита.',
+      },
+      {
+        tag: 'AI FINOPS',
+        q: 'Куда правильнее отдать скачивание видео и проверку громкости?',
+        opts: ['В обычные Python/FFmpeg скрипты (0 токенов)', 'В самую дорогую облачную модель', 'Вручную в чат на 100 сообщений'],
+        ans: 0,
+        ok: 'Красавчик! Рутина на скриптах стоит 0 ₽, а ИИ включается только там, где нужен интеллект.',
+        err: 'Золотое правило AI FinOps: всё механическое решают Python/FFmpeg за 0 токенов.',
+      },
+      {
+        tag: 'MCP',
+        q: 'Зачем подключают MCP-серверы к Claude Code?',
+        opts: ['Чтобы сменить цвет терминала', 'Чтобы агент напрямую работал с файлами, браузером и API', 'Чтобы отключить автотесты'],
+        ans: 1,
+        ok: 'Да! MCP даёт Claude Code «руки» для работы с реальными инструментами и данными.',
+        err: 'MCP — это коннекторы, которые позволяют агенту ходить в браузер, БД, документацию и сервисы.',
+      },
+      {
+        tag: 'HUMANIZER',
+        q: 'Какой приём сразу выдаёт сухой «нейротекст»?',
+        opts: ['Конкретные цифры и короткие фразы', 'Штампы «не просто X, а Y» и длинные тире в каждой строке', 'Разговорный пример из жизни'],
+        ans: 1,
+        ok: 'В точку! Убираем пафос и шаблоны «не просто X, а Y» — текст сразу читается по-человечески.',
+        err: 'Читателей цепляют цифры и живые примеры, а палят ИИ шаблоны «не просто X, а Y» и тире везде.',
+      },
+    ];
+
+    let duoIdx = 0;
+    let duoAnswered = false;
+    let duoSessionAwarded = {};
+
+    function duoGetState() {
+      const xp = parseInt(localStorage.getItem('grisha_xp') || '0', 10) || 0;
+      const streak = parseInt(localStorage.getItem('grisha_streak') || '0', 10) || 0;
+      const lastDay = localStorage.getItem('grisha_last_day') || '';
+      return { xp, streak, lastDay };
+    }
+
+    function duoUpdateHeader() {
+      const s = duoGetState();
+      const stEl = document.getElementById('duo-streak');
+      const xpEl = document.getElementById('duo-xp');
+      if (stEl) stEl.textContent = '🔥 ' + s.streak + ' дн';
+      if (xpEl) xpEl.textContent = '⚡ ' + s.xp + ' XP';
+    }
+
+    function duoBumpStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const s = duoGetState();
+      if (s.lastDay !== today) {
+        const nextStreak = s.lastDay === y ? s.streak + 1 : 1;
+        localStorage.setItem('grisha_streak', String(nextStreak));
+        localStorage.setItem('grisha_last_day', today);
+      }
+    }
+
+    function duoRender() {
+      const body = document.getElementById('duo-body');
+      const bar = document.getElementById('duo-bar');
+      if (!body || !bar) return;
+      duoUpdateHeader();
+      if (duoIdx >= DUO_QUESTIONS.length) {
+        bar.style.width = '100%';
+        body.innerHTML =
+          '<div class="duo-meta" style="color:#34d399;">ТРЕНИРОВКА ПРОЙДЕНА</div>' +
+          '<p class="duo-q">🔥 +250 XP за сессию! Ты разобрался с базой Claude Code, Codex, AI FinOps, MCP и humanizer.</p>' +
+          '<button class="cta-btn" onclick="switchTab(\'club\')">⚡ Открыть все треки в Клубе PRO</button>' +
+          '<button class="cta-btn ghost" onclick="duoRestart()">↻ Пройти заново</button>';
+        return;
+      }
+      const item = DUO_QUESTIONS[duoIdx];
+      bar.style.width = ((duoIdx + 1) / DUO_QUESTIONS.length * 100) + '%';
+      body.innerHTML =
+        '<div class="duo-meta" id="duo-meta">ВОПРОС ' + (duoIdx + 1) + ' / ' + DUO_QUESTIONS.length + ' · ' + item.tag + ' · +50 XP</div>' +
+        '<p class="duo-q" id="duo-q"></p>' +
+        '<div class="duo-opts" id="duo-opts"></div>' +
+        '<div class="duo-feedback" id="duo-feedback"></div>' +
+        '<button class="cta-btn" id="duo-next" style="display:none; margin-top:10px;" onclick="duoNext()">Следующий вопрос →</button>';
+      document.getElementById('duo-q').textContent = item.q;
+      const opts = document.getElementById('duo-opts');
+      item.opts.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.className = 'duo-opt';
+        b.textContent = txt;
+        b.onclick = () => duoAnswer(i);
+        opts.appendChild(b);
+      });
+      duoAnswered = false;
+    }
+
+    function duoAnswer(choice) {
+      if (duoAnswered) return;
+      duoAnswered = true;
+      const item = DUO_QUESTIONS[duoIdx];
+      const buttons = document.querySelectorAll('#duo-opts .duo-opt');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+        else if (i === choice) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('duo-feedback');
+      const isOk = choice === item.ans;
+      fb.className = 'duo-feedback show ' + (isOk ? 'ok' : 'err');
+      fb.textContent = (isOk ? '✅ ' + item.ok : '💡 ' + item.err);
+      if (isOk && !duoSessionAwarded[duoIdx]) {
+        duoSessionAwarded[duoIdx] = true;
+        const s = duoGetState();
+        localStorage.setItem('grisha_xp', String(s.xp + 50));
+        duoBumpStreak();
+        duoUpdateHeader();
+      }
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(isOk ? 'success' : 'error');
+      const nxt = document.getElementById('duo-next');
+      nxt.textContent = duoIdx + 1 < DUO_QUESTIONS.length ? 'Следующий вопрос →' : 'Завершить тренировку →';
+      nxt.style.display = 'block';
+    }
+
+    function duoNext() { duoIdx += 1; duoRender(); }
+    function duoRestart() { duoIdx = 0; duoSessionAwarded = {}; duoRender(); }
+
+    updateCalc();
+    duoRender();
       if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
@@ -871,9 +1133,10 @@
     }
 
     function filterGuides() {
-      const q = document.getElementById('guide-search').value.toLowerCase().trim();
+      const normalize = text => text.toLowerCase().replace(/ё/g, 'е').trim();
+      const q = normalize(document.getElementById('guide-search').value);
       document.querySelectorAll('#guides-list .guide-link').forEach(a => {
-        a.style.display = a.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+        a.style.display = normalize(a.textContent).includes(q) ? 'flex' : 'none';
       });
     }
 
@@ -937,7 +1200,145 @@
       else window.open(link, '_blank');
     }
 
+    const DUO_QUESTIONS = [
+      {
+        tag: 'CLAUDE CODE',
+        q: 'Что даёт короткий файл CLAUDE.md в корне проекта?',
+        opts: ['Хранит правила и архитектуру, чтобы агент не путался', 'Увеличивает скорость интернета', 'Автоматически покупает домен'],
+        ans: 0,
+        ok: 'Точно! Чёткий CLAUDE.md экономит до 50% лимита и убирает лишние переделки.',
+        err: 'Не совсем: CLAUDE.md — это памятка с правилами проекта, чтобы Claude Code держал контекст.',
+      },
+      {
+        tag: 'CODEX',
+        q: 'Как выгоднее ставить задачу Codex на GPT-6.3 Astra?',
+        opts: ['10 мелких сообщений подряд', 'Один чёткий бриф сразу на пачку файлов + тест', 'Всегда держать максимальный режим на мелочах'],
+        ans: 1,
+        ok: 'Верно! Один чистый бриф на пакетную сборку экономит квоту в 3–5 раз.',
+        err: 'Лучше собирать один чёткий бриф на пачку файлов и проверку — так тратится в разы меньше лимита.',
+      },
+      {
+        tag: 'AI FINOPS',
+        q: 'Куда правильнее отдать скачивание видео и проверку громкости?',
+        opts: ['В обычные Python/FFmpeg скрипты (0 токенов)', 'В самую дорогую облачную модель', 'Вручную в чат на 100 сообщений'],
+        ans: 0,
+        ok: 'Красавчик! Рутина на скриптах стоит 0 ₽, а ИИ включается только там, где нужен интеллект.',
+        err: 'Золотое правило AI FinOps: всё механическое решают Python/FFmpeg за 0 токенов.',
+      },
+      {
+        tag: 'MCP',
+        q: 'Зачем подключают MCP-серверы к Claude Code?',
+        opts: ['Чтобы сменить цвет терминала', 'Чтобы агент напрямую работал с файлами, браузером и API', 'Чтобы отключить автотесты'],
+        ans: 1,
+        ok: 'Да! MCP даёт Claude Code «руки» для работы с реальными инструментами и данными.',
+        err: 'MCP — это коннекторы, которые позволяют агенту ходить в браузер, БД, документацию и сервисы.',
+      },
+      {
+        tag: 'HUMANIZER',
+        q: 'Какой приём сразу выдаёт сухой «нейротекст»?',
+        opts: ['Конкретные цифры и короткие фразы', 'Штампы «не просто X, а Y» и длинные тире в каждой строке', 'Разговорный пример из жизни'],
+        ans: 1,
+        ok: 'В точку! Убираем пафос и шаблоны «не просто X, а Y» — текст сразу читается по-человечески.',
+        err: 'Читателей цепляют цифры и живые примеры, а палят ИИ шаблоны «не просто X, а Y» и тире везде.',
+      },
+    ];
+
+    let duoIdx = 0;
+    let duoAnswered = false;
+    let duoSessionAwarded = {};
+
+    function duoGetState() {
+      const xp = parseInt(localStorage.getItem('grisha_xp') || '0', 10) || 0;
+      const streak = parseInt(localStorage.getItem('grisha_streak') || '0', 10) || 0;
+      const lastDay = localStorage.getItem('grisha_last_day') || '';
+      return { xp, streak, lastDay };
+    }
+
+    function duoUpdateHeader() {
+      const s = duoGetState();
+      const stEl = document.getElementById('duo-streak');
+      const xpEl = document.getElementById('duo-xp');
+      if (stEl) stEl.textContent = '🔥 ' + s.streak + ' дн';
+      if (xpEl) xpEl.textContent = '⚡ ' + s.xp + ' XP';
+    }
+
+    function duoBumpStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const s = duoGetState();
+      if (s.lastDay !== today) {
+        const nextStreak = s.lastDay === y ? s.streak + 1 : 1;
+        localStorage.setItem('grisha_streak', String(nextStreak));
+        localStorage.setItem('grisha_last_day', today);
+      }
+    }
+
+    function duoRender() {
+      const body = document.getElementById('duo-body');
+      const bar = document.getElementById('duo-bar');
+      if (!body || !bar) return;
+      duoUpdateHeader();
+      if (duoIdx >= DUO_QUESTIONS.length) {
+        bar.style.width = '100%';
+        body.innerHTML =
+          '<div class="duo-meta" style="color:#34d399;">ТРЕНИРОВКА ПРОЙДЕНА</div>' +
+          '<p class="duo-q">🔥 +250 XP за сессию! Ты разобрался с базой Claude Code, Codex, AI FinOps, MCP и humanizer.</p>' +
+          '<button class="cta-btn" onclick="switchTab(\'club\')">⚡ Открыть все треки в Клубе PRO</button>' +
+          '<button class="cta-btn ghost" onclick="duoRestart()">↻ Пройти заново</button>';
+        return;
+      }
+      const item = DUO_QUESTIONS[duoIdx];
+      bar.style.width = ((duoIdx + 1) / DUO_QUESTIONS.length * 100) + '%';
+      body.innerHTML =
+        '<div class="duo-meta" id="duo-meta">ВОПРОС ' + (duoIdx + 1) + ' / ' + DUO_QUESTIONS.length + ' · ' + item.tag + ' · +50 XP</div>' +
+        '<p class="duo-q" id="duo-q"></p>' +
+        '<div class="duo-opts" id="duo-opts"></div>' +
+        '<div class="duo-feedback" id="duo-feedback"></div>' +
+        '<button class="cta-btn" id="duo-next" style="display:none; margin-top:10px;" onclick="duoNext()">Следующий вопрос →</button>';
+      document.getElementById('duo-q').textContent = item.q;
+      const opts = document.getElementById('duo-opts');
+      item.opts.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.className = 'duo-opt';
+        b.textContent = txt;
+        b.onclick = () => duoAnswer(i);
+        opts.appendChild(b);
+      });
+      duoAnswered = false;
+    }
+
+    function duoAnswer(choice) {
+      if (duoAnswered) return;
+      duoAnswered = true;
+      const item = DUO_QUESTIONS[duoIdx];
+      const buttons = document.querySelectorAll('#duo-opts .duo-opt');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+        else if (i === choice) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('duo-feedback');
+      const isOk = choice === item.ans;
+      fb.className = 'duo-feedback show ' + (isOk ? 'ok' : 'err');
+      fb.textContent = (isOk ? '✅ ' + item.ok : '💡 ' + item.err);
+      if (isOk && !duoSessionAwarded[duoIdx]) {
+        duoSessionAwarded[duoIdx] = true;
+        const s = duoGetState();
+        localStorage.setItem('grisha_xp', String(s.xp + 50));
+        duoBumpStreak();
+        duoUpdateHeader();
+      }
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(isOk ? 'success' : 'error');
+      const nxt = document.getElementById('duo-next');
+      nxt.textContent = duoIdx + 1 < DUO_QUESTIONS.length ? 'Следующий вопрос →' : 'Завершить тренировку →';
+      nxt.style.display = 'block';
+    }
+
+    function duoNext() { duoIdx += 1; duoRender(); }
+    function duoRestart() { duoIdx = 0; duoSessionAwarded = {}; duoRender(); }
+
     updateCalc();
+    duoRender();
   </script>
 </body>
 </html>
